@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RAKOTONANAHARY Shaina Lalao | ETU004733 | Shaina-lalao |
+| Étudiant B |LANJASOA Vola Fitiavana | ETU004741 | lanjamiora20-dev |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Shaina-lalao/cantine-s3-Shaina-Vola
 
 ---
 

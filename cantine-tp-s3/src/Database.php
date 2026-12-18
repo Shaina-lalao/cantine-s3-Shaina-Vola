@@ -72,4 +72,67 @@ final class Database
 
         return $pdo;
     }
+    
+    private static function validationSaisies ( PDO $pdo , string $nom , string $couvert , string $menu , string $dateDebut , string $dateFin , string $dateJour) : bool {
+        $longueur = mb_strlen(trim($nom));
+
+        if ( $longueur < 1 || $longueur > 40 ){
+            return false ;
+        }
+
+    // filter_var : verifie la valeur saisie si elle est valide puis la convertit en entier
+        $verification = filter_var($couvert , FILTER_VALIDATE_INT );
+        if ( $verification === false ){
+            return false ;
+        }
+        else if ( $verification < 1 || $verification > 50 ){
+            return false ;
+        }
+
+    // !self:: appel une fonciton qui se trouve dans la meme classe
+        if ( !self::validationMenus($menu, $pdo) ) {
+            return false;
+        }
+
+        if ( !self::validationDates($dateDebut , $dateFin , $dateJour )){
+            return false ;
+        }
+    
+        return true ;
+    }
+
+    private static function validationMenus ( string $idMenu , PDO $pdo ) : bool {
+
+        $stmt = $pdo->prepare("SELECT * FROM menus WHERE id = ? ");
+        $stmt->execute([$idMenu]);
+        $menu = $stmt->fetch();
+
+        if ( !$menu ){
+            return false ;
+        }
+
+        return true ;
+    }
+
+    private static function validationDates ( string $debut , string $fin , string $jour ) : bool {
+        $debut = DateTime::createFromFormat('Y-m-d', $debut);
+        $fin   = DateTime::createFromFormat('Y-m-d', $fin);
+        $jour  = DateTime::createFromFormat('Y-m-d', $jour);
+
+        if (!$debut || $debut->format('Y-m-d') !== $dateDebut) {
+            return false;
+        }
+        if (!$fin || $fin->format('Y-m-d') !== $dateFin) {
+            return false;
+        }
+        if (!$jour || $jour->format('Y-m-d') !== $dateJour) {
+            return false;
+        }
+        if ($fin < $debut) {
+            return false;
+        }
+
+        return true ;
+    }
+
 }

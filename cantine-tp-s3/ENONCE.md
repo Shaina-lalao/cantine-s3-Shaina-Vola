@@ -61,7 +61,7 @@ Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace
 | `classique` | riz, légumes et laoka | 3 000 Ar |
 | `zebu` | riz et romazava de zébu | 4 500 Ar |
 
-**Table `reservations`** : `id`, `client`, `menu`, `couverts` (par jour), `date_debut`, `date_fin`, `montant`, `statut` (`confirmee` ou `annulee`), `date_reservation` (la date du jour au moment de la réservation), `date_annulation`, `remboursement`.
+**Table `reservations`** : `id`, `client`, `menu`, `couverts` (par jour), `date_debut`, `date_fin`, `montant`, `statut` (`confirmee` ou `annulee`), `date_reservation` (la date du jour au moment de la réservation), -`date_annulation`, `remboursement`.
 
 La cuisine peut servir au plus **120 couverts par jour**.
 
