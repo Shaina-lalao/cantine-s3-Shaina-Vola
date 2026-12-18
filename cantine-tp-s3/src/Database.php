@@ -72,6 +72,7 @@ final class Database
 
         return $pdo;
     }
+<<<<<<< HEAD
     
     private static function validationSaisies ( PDO $pdo , string $nom , string $couvert , string $menu , string $dateDebut , string $dateFin , string $dateJour) : bool {
         $longueur = mb_strlen(trim($nom));
@@ -136,6 +137,10 @@ final class Database
     }
 
      private static function delaiDate(string $date_jours, string $date_debut): bool
+=======
+
+    private static function delaiDate(string $date_jours, string $date_debut): bool
+>>>>>>> 0335030 (T3: R3 delai de date)
     {
         $date_j = new DateTime($date_jours);
         $date_d = new DateTime($date_debut);
@@ -148,5 +153,9 @@ final class Database
             return false;
         }
     }
+<<<<<<< HEAD
 
 }
+=======
+}
+>>>>>>> 0335030 (T3: R3 delai de date)
