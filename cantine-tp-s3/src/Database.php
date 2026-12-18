@@ -135,4 +135,18 @@ final class Database
         return true ;
     }
 
+     private static function delaiDate(string $date_jours, string $date_debut): bool
+    {
+        $date_j = new DateTime($date_jours);
+        $date_d = new DateTime($date_debut);
+        $ecarte = $date_j->diff($date_d)->days;
+
+        if ($date_d > $date_j && $ecarte >= 2) {
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
 }
